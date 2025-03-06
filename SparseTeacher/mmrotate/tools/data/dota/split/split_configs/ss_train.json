@@ -1,0 +1,28 @@
+{
+  "nproc": 10,
+  "img_dirs": [
+    "/workspace/Dataset/OpenDataLab___DOTA_V1_dot_0/raw/DOTA_V1.0/train/images"
+  ],
+  "ann_dirs": [
+    "/workspace/Dataset/OpenDataLab___DOTA_V1_dot_0/raw/DOTA_V1.0/train/labelTxt-v1.0/labelTxt"
+  ],
+  "sizes": [
+    1024
+  ],
+  "gaps": [
+    200
+  ],
+  "rates": [
+    1.0
+  ],
+  "img_rate_thr": 0.6,
+  "iof_thr": 0.7,
+  "no_padding": false,
+  "padding_value": [
+    104,
+    116,
+    124
+  ],
+  "save_dir": "/workspace/Dataset/DOTAv1_Split/split_ss_dota/train/",
+  "save_ext": ".png"
+}
