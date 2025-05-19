@@ -1,2 +1,0 @@
-dota dataset 的 difficulty 参数默认是 1， 可以设置为 100 来使用所有数据。
-scale jittering 可以提升检测效果。

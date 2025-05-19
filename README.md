@@ -1,9 +1,10 @@
-![mcl_arch](SparseTeacher/assets/overall-framework.png)
+![mcl_arch](RSST/assets/overall-framework.png)
 
 # LLM-Assisted Semantic Guidance for Sparsely Annotated Remote Sensing Object Detection
 
 ## Abstract
-Sparse annotation in remote sensing object detection poses significant challenges due to dense object distributions and category imbalances. To address these issues, we extend the Dense Pseudo-Label paradigm to Sparsely Annotated Object Detection (SAOD) and identify key limitations in existing pseudo-labeling methods, where high-confidence predictions often fail to represent true foreground instances, leading to selection ambiguities and confidence inconsistencies. To mitigate these challenges, we propose a Multi-Branch Input Architecture with LLM-Assisted Semantic Prediction Module, leveraging a Large Language Model (LLM) to enhance class-wise semantic consistency in pseudo-labeling. Furthermore, we introduce a Category-Aware Dense Pseudo-Label Assignment mechanism that adaptively assigns pseudo-labels for both unlabeled and sparsely labeled data, ensuring robust supervision across varying data distributions. Additionally, we develop an Adaptive Hard-Negative Reweighting Module to stabilize the supervised learning branch by mitigating the impact of erroneous pseudo-labels. Extensive experiments on DOTA and HRSC2016 demonstrate that the proposed method outperforms existing single-stage detector-based frameworks, significantly improving detection performance under sparse annotations.
+Sparse annotation in remote sensing object detection poses significant challenges due to dense object distributions and category imbalances. Although existing Dense Pseudo-Label methods have demonstrated substantial potential in pseudo-labeling tasks, they remain constrained by selection ambiguities and inconsistencies in confidence estimation.
+In this paper, we introduce an LLM-assisted semantic guidance framework tailored for sparsely annotated remote sensing object detection, exploiting the advanced semantic reasoning capabilities of large language models (LLMs) to distill high-confidence pseudo-labels. By integrating LLM-generated semantic priors, we propose a Class-Aware Dense Pseudo-Label Assignment mechanism that adaptively assigns pseudo-labels for both unlabeled and sparsely labeled data, ensuring robust supervision across varying data distributions. Additionally, we develop an Adaptive Hard-Negative Reweighting Module to stabilize the supervised learning branch by mitigating the influence of confounding background information. Extensive experiments on DOTA and HRSC2016 demonstrate that the proposed method outperforms existing single-stage detector-based frameworks, significantly improving detection performance under sparse annotations.
 
 ---
 
@@ -11,11 +12,11 @@ Sparse annotation in remote sensing object detection poses significant challenge
 
 | Dataset  | Label Rate | mAP   | Checkpoint                                                   |
 | -------- | ---------- | ----- | ------------------------------------------------------------ |
-| DOTA     | 1%         | 56.64 | [sparseteacher_dota_percent1](https://pan.baidu.com/s/15fB_klWzo23JxOI76Yl9VQ) |
-| DOTA     | 2%         | 59.37 | [sparseteacher_dota_percent2](https://pan.baidu.com/s/1uWEBx3rud5UvEXny5hu0Ag) |
-| DOTA     | 5%         | 63.95 | [sparseteacher_dota_percent5](https://pan.baidu.com/s/1hYWFZP1Vuntn0GHKQOfYWw) |
-| DOTA     | 10%        | 65.11 | [sparseteacher_dota_percent10](https://pan.baidu.com/s/1DTPUcBwZc2QckGxEQ0lzpw) |
-| HRSC2016 | 10%        | 66.80 | [sparseteacher_hrsc_percent10](https://pan.baidu.com/s/1p6vb4ctjxhf7t6sQq5tSBw) |
+| DOTA     | 1%         | 56.64 | [rsst_dota_percent1](https://pan.baidu.com/s/15fB_klWzo23JxOI76Yl9VQ) |
+| DOTA     | 2%         | 59.37 | [rsst_dota_percent2](https://pan.baidu.com/s/1uWEBx3rud5UvEXny5hu0Ag) |
+| DOTA     | 5%         | 63.95 | [rsst_dota_percent5](https://pan.baidu.com/s/1hYWFZP1Vuntn0GHKQOfYWw) |
+| DOTA     | 10%        | 65.11 | [rsst_dota_percent10](https://pan.baidu.com/s/1DTPUcBwZc2QckGxEQ0lzpw) |
+| HRSC2016 | 10%        | 66.80 | [rsst_hrsc_percent10](https://pan.baidu.com/s/1p6vb4ctjxhf7t6sQq5tSBw) |
 
 ---
 
@@ -36,10 +37,10 @@ pip install -U openmim
 mim install mmcv-full==1.7.2
 
 # Install MMDetection and MMRotate
-cd /workspace/SparseTeacher/mmdetection
+cd /workspace/RSST/mmdetection
 pip install -v -e . # MMDetection 2.28.2
 
-cd /workspace/SparseTeacher/mmrotate
+cd /workspace/RSST/mmrotate
 pip install -v -e . # MMRotate 0.3.4
 
 # Install additional dependencies
@@ -51,23 +52,52 @@ pip install prettyTable
 
 ## Data Preparation
 
-DOTA Sparse Annotation: [dota_sparse](https://pan.baidu.com/s/1E61_JIKl-dQK4QRR1pQ2Mw)
-
-HRSC2016 Sparse Annotation: [hrsc_sparse](https://pan.baidu.com/s/1MiQ8QWdMRiVuwx3w3xVsAw)
-
-Alternatively, you can construct a sparse dataset by following the procedure outlined below.
-
 ### 1. Prepare Sparse DOTA Dataset
-- Run `SparseTeacher/tools/DOTA_devkit/Split_Sparse_Image_and_Label.py` to obtain the sparse DOTA dataset.
-- Use `SparseTeacher/tools/DOTA_devkit/split_labeled_and_unlabeled.py` to separate labeled and unlabeled data.
 
-For details on splitting DOTA images into patches, refer to the [MMRotate Guide](https://github.com/open-mmlab/mmrotate/blob/main/tools/data/dota/README.md).
+First, download the DOTA 1.0 dataset using OpenXLab:
 
-### 2. Directory Structure
+```shell
+pip install openxlab #安装
+
+pip install -U openxlab #版本升级
+
+openxlab login # 进行登录，输入对应的AK/SK，可在个人中心查看AK/SK
+
+openxlab dataset info --dataset-repo OpenDataLab/DOTA_V1_dot_0 # 数据集信息及文件列表查看
+
+openxlab dataset get --dataset-repo OpenDataLab/DOTA_V1_dot_0 #数据集下载
+
+openxlab dataset download --dataset-repo OpenDataLab/DOTA_V1_dot_0 --source-path /README.md --target-path /path/to/local/folder #数据集文件下载
+```
+
+Next, split the DOTA dataset using the script `RSST/mmrotate/tools/data/dota/split/img_split.py`.
+Set the image patch size to 1024. Use the trainval set for training, with a total of 21,046 patches.
+For more details on how to split DOTA images into patches, refer to the [MMRotate Guide](https://github.com/open-mmlab/mmrotate/blob/main/tools/data/dota/README.md).
+
+
+Then, generate the sparse labels using the following script: `RSST/tools/DOTA_devkit/Split_Sparse_Image_and_Label.py`. Example commands:
+
+```shell
+python /workspace/MCL/tools/DOTA_devkit/Split_Sparse_Image_and_Label.py --basepath /workspace/Dataset/OpenDataLab___DOTA_V1_dot_0/raw/DOTA_V1.0/train --outpath /workspace/Dataset/train_split --percent 0.01
+
+python /workspace/MCL/tools/DOTA_devkit/Split_Sparse_Image_and_Label.py --basepath /workspace/Dataset/OpenDataLab___DOTA_V1_dot_0/raw/DOTA_V1.0/val --outpath /workspace/Dataset/val_split --percent 0.01
+```
+
+The label files from both train and val need to be manually merged. Alternatively, you can download the preprocessed sparse label data directly from Baidu Netdisk: [DOTA1.0 Sparse Label](https://pan.baidu.com/s/1E61_JIKl-dQK4QRR1pQ2Mw)
+
+Finally, Use `RSST/tools/DOTA_devkit/split_labeled_and_unlabeled.py` to separate labeled and unlabeled data.
+
+
+### 2. Prepare Sparse HRSC Dataset
+
+HRSC2016 Sparse Annotation: [HRSC Sparse Label](https://pan.baidu.com/s/1MiQ8QWdMRiVuwx3w3xVsAw)
+
+
+### 3. Directory Structure
 Ensure your dataset is organized as follows:
 
 ```shell
-/workspace/SparseTeacher
+/workspace/RSST
 
 /workspace/GeoChat
 ├── clip-vit-large-patch14-336
@@ -101,14 +131,24 @@ Ensure your dataset is organized as follows:
 
 ---
 
-## Pseudo-Label Assigner Assistant
+## LLM-Assisted Semantic Prediction Module
 
-### Steps to Use the Assigner Assistant:
-1. Configure the GeoChat environment.
-2. Generate `question.jsonl` using `GeoChat/data/dota/generate_question_from_dota_annotation.py`.
-3. Generate answers using `GeoChat/geochat/eval/batch_geochat_scene.py`.
-4. Optimize the answers with `GeoChat/data/dota/modify_answer_with_labeled_data.py`.
-5. Convert the processed data to `.pt` format using `SparseTeacher/Assinger_Assistent/extract_jsonl_to_pt.py`.
+### Steps to Use
+
+1. Configure the GeoChat environment by following the instructions in [GeoChat/README.md](GeoChat/README.md).
+2. Download the pre-trained weights for both `geochat` and `clip-vit-large-patch14-336` from Hugging Face.
+3. Generate `question.jsonl` using the script:  
+   `GeoChat/data/dota/generate_question_from_dota_annotation.py`
+4. Generate answers using:  
+   `GeoChat/geochat/eval/batch_geochat_scene.py`
+5. Refine the generated answers with labeled data using:  
+   `GeoChat/data/dota/modify_answer_with_labeled_data.py`
+6. Convert the processed data into `.pt` format using:  
+   `RSST/Assinger_Assistent/extract_jsonl_to_pt.py`
+
+Alternatively, you can directly use the pre-generated class prompts located in the  
+`RSST/Assinger_Assistent/` directory.
+
 
 ---
 
