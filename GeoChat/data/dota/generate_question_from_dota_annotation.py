@@ -57,8 +57,7 @@ if __name__ == "__main__":
         "--output-file", type=str, default="/workspace/GeoChat/data/dota/dota_trainval_questionv2.jsonl", help="输出jsonl文件的路径"
     )
     parser.add_argument(
-        # "--text", type=str, default="Which of the following categories does the image contain: plane, baseball-diamond, bridge, ground-track-field, small-vehicle, large-vehicle, ship, tennis-court, basketball-court, storage-tank, soccer-ball-field, roundabout, harbor, swimming-pool, helicopter, none.\n Choose one or several classes. \n Answer in one word or a short phrase.", help="自定义的text内容"
-        "--text", type=str, default="Choose categories presented in the image: plane, baseball-diamond, bridge, ground-track-field, small-vehicle, large-vehicle, ship, tennis-court, basketball-court, storage-tank, soccer-ball-field, roundabout, harbor, swimming-pool, helicopter, none.\n Choose one or several classes. \n Answer in one word or a short phrase.", help="自定义的text内容"
+        "--text", type=str, default="Which of the following categories does the image contain: plane, baseball-diamond, bridge, ground-track-field, small-vehicle, large-vehicle, ship, tennis-court, basketball-court, storage-tank, soccer-ball-field, roundabout, harbor, swimming-pool, helicopter, none.\n Choose one or several classes. \n Answer in one word or a short phrase.", help="自定义的text内容"
     )
     args = parser.parse_args()
 

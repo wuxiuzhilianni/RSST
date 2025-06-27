@@ -86,6 +86,8 @@ pip install prettyTable
 
 ## Data Preparation
 
+⚡The extraction code for the Baidu Netdisk file is: lwlw
+
 ### 1. Prepare Sparse DOTA Dataset
 
 First, download the DOTA 1.0 dataset using OpenXLab:
@@ -120,7 +122,6 @@ python /workspace/MCL/tools/DOTA_devkit/Split_Sparse_Image_and_Label.py --basepa
 The label files from both train and val need to be manually merged. Alternatively, you can download the preprocessed sparse label data directly from Baidu Netdisk: [DOTA1.0 Sparse Label](https://pan.baidu.com/s/1E61_JIKl-dQK4QRR1pQ2Mw)
 
 Finally, Use `RSST/tools/DOTA_devkit/split_labeled_and_unlabeled.py` to separate labeled and unlabeled data.
-
 
 ### 2. Prepare Sparse HRSC Dataset
 
@@ -217,6 +218,7 @@ python -m torch.distributed.launch \
 ---
 
 ## Testing
+
 To evaluate the model, use the following command:
 
 ```shell
@@ -226,5 +228,9 @@ test.py config pth \
 --launcher pytorch --format-only --eval-options submission_dir=file
 ```
 
+## Acknowledgement
 
+The code is based upon:[MCL](https://github.com/facias914/sood-mcl) . Thanks for their great work!
+
+The reproducible code of ARSL, DenseTeacher, PseCo, UnbiasedTeacher, SOOD is based upon: [ARSL](https://github.com/PaddlePaddle/PaddleDetection). [DenseTeacher](https://github.com/Megvii-BaseDetection/DenseTeacher). [PseCo](https://github.com/ligang-cs/PseCo). [UnbiasedTeacher](https://github.com/facebookresearch/unbiased-teacher).[SOOD](https://github.com/HamPerdredes/SOOD). We appreciate all the authors who implement their methods.
 
