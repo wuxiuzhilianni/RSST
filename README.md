@@ -230,7 +230,7 @@ test.py config pth \
 
 ## Acknowledgement
 
-The code is based upon:[MCL](https://github.com/facias914/sood-mcl) . Thanks for their great work!
+The code is based upon: [MCL](https://github.com/facias914/sood-mcl) . Thanks for their great work!
 
-The reproducible code of ARSL, DenseTeacher, PseCo, UnbiasedTeacher, SOOD is based upon: [ARSL](https://github.com/PaddlePaddle/PaddleDetection). [DenseTeacher](https://github.com/Megvii-BaseDetection/DenseTeacher). [PseCo](https://github.com/ligang-cs/PseCo). [UnbiasedTeacher](https://github.com/facebookresearch/unbiased-teacher).[SOOD](https://github.com/HamPerdredes/SOOD). We appreciate all the authors who implement their methods.
+The reproducible code of ARSL, DenseTeacher, PseCo, UnbiasedTeacher, SOOD is based upon: [ARSL](https://github.com/PaddlePaddle/PaddleDetection). [DenseTeacher](https://github.com/Megvii-BaseDetection/DenseTeacher). [PseCo](https://github.com/ligang-cs/PseCo). [UnbiasedTeacher](https://github.com/facebookresearch/unbiased-teacher). [SOOD](https://github.com/HamPerdredes/SOOD). We appreciate all the authors who implement their methods.
 
